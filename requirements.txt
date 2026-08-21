@@ -1,0 +1,16 @@
+# Środowisko: conda env `education-crisis` (Python 3.12)
+# Instalacja:  pip install -r requirements.txt
+#
+# Rdzeń analityczny (notebooki 01-03) — wystarcza do reprodukcji nożyc krajowych.
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+openpyxl>=3.1          # odczyt Szkoly_2025.xlsx (SIO)
+jupyterlab>=4.0
+
+# Warstwa geospatialna (późniejsza iteracja: mapy wojewódzkie) — opcjonalne na start.
+# geopandas>=0.14
+# mapclassify>=2.6
+
+# Warstwa SQL (notebook 05): SQLite jest w bibliotece standardowej Pythona,
+# nie wymaga instalacji.

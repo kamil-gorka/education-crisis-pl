@@ -1,0 +1,61 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# --- Jupyter ---
+*.ipynb_checkpoints
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# =============================================================================
+# POLITYKA DANYCH
+# =============================================================================
+# Zasada: ignorujemy CIĘŻKIE dane surowe (pobierane przez użytkownika), ale
+# JAWNIE dopuszczamy lekkie pliki potrzebne do reprodukcji i te, do których
+# odwołuje się README. Każdy wyjątek jest tu świadomy.
+#
+# Nauka z health-crisis-pl: reguła 'ignoruj wszystko' bez precyzyjnych wyjątków
+# po cichu wyklucza pliki, których README/notebooki potrzebują. Dlatego poniżej
+# NAJPIERW ignorujemy katalog, a POTEM punktowo przywracamy konkretne pliki.
+
+# --- data/raw/ : surowe źródła -----------------------------------------------
+# Ignoruj wszystko w raw/ ...
+data/raw/*
+# ... ale zachowaj lekkie źródła Eurostatu (skompresowane TSV, ~kilkaset KB):
+!data/raw/estat_educ_uoe_perp01_tsv.gz
+!data/raw/estat_educ_uoe_perp04_tsv.gz
+!data/raw/estat_educ_uoe_perd01_tsv.gz
+# ... oraz geometrię województw (804 KB) — WYMAGANA przez notebook 04 i README:
+!data/raw/wojewodztwa.geojson
+#
+# Duży plik SIO (Szkoly_2025.xlsx, ~17 MB) oraz surowe CSV z BDL NIE trafiają
+# do repo — użytkownik pobiera je sam wg instrukcji w README (dane.gov.pl, GUS BDL).
+
+# --- data/processed/ : dane po czyszczeniu -----------------------------------
+# Duże pliki 'long' (Eurostat/BDL wojewódzki, kilka–kilkanaście MB) generują
+# się z notebooków 01/01b — NIE wersjonujemy ich:
+data/processed/eurostat_teachers_long.csv
+data/processed/eurostat_age_dist_long.csv
+data/processed/eurostat_ratio_long.csv
+data/processed/bdl_wojewodztwa_long.csv
+#
+# LEKKIE pliki '*_clean.csv' i tabela atrybutów (po ~1 KB) SĄ wersjonowane —
+# stanowią wejście do notebooków 03/04/05 i pozwalają odpalić warstwę SQL
+# (nb 05) bez przechodzenia całego pipeline'u od zera. Nie ignorujemy ich.
+#
+# Baza SQLite (28 KB) budowana przez notebook 05 — WERSJONUJEMY, bo README
+# obiecuje ją jako samodzielny artefakt do otwarcia w DB Browser/DBeaver.
+# (Świadomie NIE dodajemy globalnej reguły '*.db', która wykluczyłaby bazę.)
+
+# --- figures/ ----------------------------------------------------------------
+# Figury (PNG) w katalogu głównym SĄ wersjonowane — README linkuje do nich.
+# (Brak reguły ignorującej figures/ jest zamierzony.)
+# Kopie robocze w notebooks/figures/ można pominąć, jeśli chcesz:
+notebooks/figures/
